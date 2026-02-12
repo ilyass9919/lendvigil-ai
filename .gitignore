@@ -1,0 +1,10 @@
+__pycache__/    
+.venv/
+env/
+.env
+*.log
+*.pyc
+*.pyo
+*.pyd
+*.swp
+__pycache__/

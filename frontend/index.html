@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LendVigil AI | Enterprise Risk Assessment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        
+        /* Smooth Form Transitions */
+        .input-group:focus-within label { color: #2563EB; }
+        .input-group:focus-within input, .input-group:focus-within select { 
+            border-color: #2563EB; 
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+        /* Animation Classes */
+        .slide-up { animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; transform: translateY(20px); }
+        @keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
+        
+        .loader {
+            border-top-color: #3B82F6;
+            -webkit-animation: spinner 1.5s linear infinite;
+            animation: spinner 1.5s linear infinite;
+        }
+        @keyframes spinner { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex items-center justify-center p-4 lg:p-8">
+
+    <div class="w-full max-w-6xl bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col lg:flex-row min-h-[700px] slide-up">
+        
+        <div class="lg:w-1/3 bg-slate-900 p-8 lg:p-12 text-white flex flex-col justify-between relative overflow-hidden">
+            <div class="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 bg-blue-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
+            <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-purple-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
+
+            <div class="relative z-10">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-10 h-10 bg-blue-500 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/30">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h1 class="text-2xl font-bold tracking-tight">LendVigil AI</h1>
+                </div>
+                
+                <h2 class="text-4xl font-bold mb-4 leading-tight">AI-Powered Credit Decisions</h2>
+                <p class="text-slate-400 text-lg leading-relaxed">
+                    Evaluate borrower risk in milliseconds using our advanced Random Forest classification engine.
+                </p>
+            </div>
+
+            <div class="relative z-10 mt-12 space-y-6">
+                <div class="flex items-center gap-4 p-4 bg-slate-800/50 rounded-2xl backdrop-blur-sm border border-slate-700">
+                    <div class="p-3 bg-blue-500/10 rounded-lg">
+                        <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-sm">Real-time Analysis</p>
+                        <p class="text-xs text-slate-400">Instant probability scoring</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-4 p-4 bg-slate-800/50 rounded-2xl backdrop-blur-sm border border-slate-700">
+                    <div class="p-3 bg-green-500/10 rounded-lg">
+                        <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-sm">Bank-Grade Security</p>
+                        <p class="text-xs text-slate-400">Strict threshold validation</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:w-2/3 p-8 lg:p-12 bg-slate-50 overflow-y-auto">
+            
+            <div class="max-w-2xl mx-auto">
+                <div class="flex justify-between items-end mb-8">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-900">Applicant Details</h2>
+                        <p class="text-slate-500 text-sm mt-1">Please fill in all required fields accurately.</p>
+                    </div>
+                    <div class="hidden md:block">
+                        <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-semibold">v1.0.2 Stable</span>
+                    </div>
+                </div>
+
+                <form id="loanForm" class="space-y-8">
+                    
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <h3 class="text-sm font-semibold text-slate-900 uppercase tracking-wider mb-4 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-blue-500"></span> Financial Profile
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="input-group">
+                                <label class="block text-xs font-semibold text-slate-500 mb-2 uppercase">Annual Income</label>
+                                <div class="relative">
+                                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">$</span>
+                                    <input type="number" name="person_income" required class="w-full pl-8 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none transition-all font-medium text-slate-700 placeholder-slate-400" placeholder="85000">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label class="block text-xs font-semibold text-slate-500 mb-2 uppercase">Experience (Years)</label>
+                                <input type="number" name="person_emp_exp" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none transition-all font-medium text-slate-700" placeholder="e.g. 5">
+                            </div>
+                            <div class="input-group">
+                                <label class="block text-xs font-semibold text-slate-500 mb-2 uppercase">Age</label>
+                                <input type="number" name="person_age" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none transition-all font-medium text-slate-700" placeholder="e.g. 30">
+                            </div>
+                            <div class="input-group">
+                                <label class="block text-xs font-semibold text-slate-500 mb-2 uppercase">Home Ownership</label>
+                                <select name="person_home_ownership" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none transition-all font-medium text-slate-700 cursor-pointer appearance-none">
+                                    <option value="RENT">Rent</option>
+                                    <option value="OWN">Own</option>
+                                    <option value="MORTGAGE">Mortgage</option>
+                                    <option value="OTHER">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <h3 class="text-sm font-semibold text-slate-900 uppercase tracking-wider mb-4 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-indigo-500"></span> Loan Specifics
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="input-group">
+                                <label class="block text-xs font-semibold text-slate-500 mb-2 uppercase">Loan Amount</label>
+                                <div class="relative">
+                                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">$</span>
+                                    <input type="number" name="loan_amnt" id="loan_amnt" required class="w-full pl-8 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none transition-all font-medium text-slate-700" placeholder="15000">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label class="block text-xs font-semibold text-slate-500 mb-2 uppercase">Loan / Income Ratio</label>
+                                <input type="number" step="0.01" name="loan_percent_income" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none transition-all font-medium text-slate-700" placeholder="0.2">
+                            </div>
+                             <div class="input-group">
+                                <label class="block text-xs font-semibold text-slate-500 mb-2 uppercase">Credit Score</label>
+                                <input type="number" name="credit_score" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none transition-all font-medium text-slate-700" placeholder="300-850">
+                            </div>
+                            <div class="input-group">
+                                <label class="block text-xs font-semibold text-slate-500 mb-2 uppercase">Loan Intent</label>
+                                <select name="loan_intent" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none transition-all font-medium text-slate-700 cursor-pointer">
+                                    <option value="PERSONAL">Personal</option>
+                                    <option value="EDUCATION">Education</option>
+                                    <option value="MEDICAL">Medical</option>
+                                    <option value="VENTURE">Venture</option>
+                                    <option value="HOMEIMPROVEMENT">Home Improvement</option>
+                                    <option value="DEBTCONSOLIDATION">Debt Consolidation</option>
+                                </select>
+                            </div>
+                             <div class="input-group md:col-span-2">
+                                <label class="block text-xs font-semibold text-slate-500 mb-2 uppercase">Previous Defaults</label>
+                                <div class="flex gap-4">
+                                    <label class="flex-1 cursor-pointer">
+                                        <input type="radio" name="previous_loan_defaults_on_file" value="No" class="peer sr-only" checked>
+                                        <div class="text-center py-3 rounded-xl border border-slate-200 bg-white text-slate-600 peer-checked:bg-green-50 peer-checked:border-green-500 peer-checked:text-green-700 transition-all font-medium">
+                                            No Defaults
+                                        </div>
+                                    </label>
+                                    <label class="flex-1 cursor-pointer">
+                                        <input type="radio" name="previous_loan_defaults_on_file" value="Yes" class="peer sr-only">
+                                        <div class="text-center py-3 rounded-xl border border-slate-200 bg-white text-slate-600 peer-checked:bg-red-50 peer-checked:border-red-500 peer-checked:text-red-700 transition-all font-medium">
+                                            Yes, I have
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="submitBtn" class="w-full bg-slate-900 hover:bg-blue-600 text-white font-bold py-4 rounded-xl shadow-lg shadow-blue-900/10 transition transform hover:scale-[1.01] flex justify-center items-center gap-2 text-lg">
+                        <span>Run Risk Analysis</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </button>
+                </form>
+
+                <div id="resultArea" class="hidden mt-8 slide-up">
+                    <div class="bg-white rounded-3xl p-6 shadow-xl border border-slate-100 relative overflow-hidden">
+                        
+                        <div class="relative z-10 flex flex-col md:flex-row items-center gap-8">
+                            <div class="w-40 h-40 relative flex-shrink-0">
+                                <canvas id="riskGauge"></canvas>
+                                <div class="absolute inset-0 flex items-center justify-center flex-col pt-4">
+                                    <span id="probValue" class="text-2xl font-bold text-slate-800">0%</span>
+                                    <span class="text-[10px] text-slate-400 uppercase tracking-widest">Risk</span>
+                                </div>
+                            </div>
+
+                            <div class="text-center md:text-left flex-1">
+                                <div id="decisionBadge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-bold bg-gray-100 text-gray-600 mb-3">
+                                    <span class="w-2 h-2 rounded-full bg-current"></span>
+                                    <span id="decisionText">Analyzing</span>
+                                </div>
+                                <h3 class="text-3xl font-bold text-slate-900 mb-2" id="resultHeadline">Result Pending</h3>
+                                <p class="text-slate-500 leading-relaxed" id="resultDescription">
+                                    Our model has analyzed the applicant's profile against historical default patterns.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let riskChart = null;
+
+        document.getElementById('loanForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const btn = document.getElementById('submitBtn');
+            const resultArea = document.getElementById('resultArea');
+            const decisionBadge = document.getElementById('decisionBadge');
+            const decisionText = document.getElementById('decisionText');
+            const resultHeadline = document.getElementById('resultHeadline');
+            const resultDesc = document.getElementById('resultDescription');
+            const probValue = document.getElementById('probValue');
+
+            // 1. Loading State
+            const originalBtnText = btn.innerHTML;
+            btn.innerHTML = '<div class="loader ease-linear rounded-full border-4 border-t-4 border-gray-200 h-6 w-6"></div><span class="ml-2">Processing Data...</span>';
+            btn.disabled = true;
+            btn.classList.add('opacity-75', 'cursor-not-allowed');
+
+            // 2. Gather Data
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData.entries());
+
+            // Convert numeric strings to numbers
+            const numericFields = ['person_age', 'person_income', 'person_emp_exp', 'loan_amnt', 'loan_percent_income', 'credit_score'];
+            numericFields.forEach(field => {
+                if (data[field]) data[field] = parseFloat(data[field]);
+            });
+
+            try {
+                // 3. API Call
+                const response = await fetch('/predict', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                // 4. Delay slightly for UX (so user sees the loading state)
+                await new Promise(r => setTimeout(r, 800));
+
+                resultArea.classList.remove('hidden');
+                
+                if (response.ok) {
+                    const isApproved = result.loan_decision === "Approved";
+                    const riskProb = result.default_probability; 
+                    const probPercentage = (riskProb * 100).toFixed(1);
+
+                    // Update Text UI
+                    if (isApproved) {
+                        decisionBadge.className = "inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-bold bg-green-100 text-green-700 mb-3";
+                        decisionText.innerText = "Approved";
+                        resultHeadline.innerText = "Loan Approved";
+                        resultDesc.innerText = `Great news! This applicant has a low default probability of ${probPercentage}%, which meets our lending criteria.`;
+                    } else {
+                        decisionBadge.className = "inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-bold bg-red-100 text-red-700 mb-3";
+                        decisionText.innerText = "Rejected";
+                        resultHeadline.innerText = "High Risk Detected";
+                        resultDesc.innerText = `We cannot proceed. The default probability is ${probPercentage}%, which exceeds our safety threshold.`;
+                    }
+
+                    // Update Gauge Chart
+                    probValue.innerText = `${probPercentage}%`;
+                    updateGauge(riskProb, isApproved);
+
+                    // Scroll to result
+                    resultArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+                } else {
+                    throw new Error(result.error || "Unknown error");
+                }
+
+            } catch (error) {
+                alert("Error: " + error.message);
+            } finally {
+                btn.innerHTML = originalBtnText;
+                btn.disabled = false;
+                btn.classList.remove('opacity-75', 'cursor-not-allowed');
+            }
+        });
+
+        // Function to draw/update the Chart.js Gauge
+        function updateGauge(riskValue, isApproved) {
+            const ctx = document.getElementById('riskGauge').getContext('2d');
+            
+            // Destroy old chart if exists
+            if (riskChart) riskChart.destroy();
+
+            const riskColor = isApproved ? '#22c55e' : '#ef4444'; // Green or Red
+            const remainingColor = '#f1f5f9';
+
+            riskChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Risk', 'Safe'],
+                    datasets: [{
+                        data: [riskValue, 1 - riskValue],
+                        backgroundColor: [riskColor, remainingColor],
+                        borderWidth: 0,
+                        circumference: 180,
+                        rotation: 270,
+                        cutout: '85%',
+                        borderRadius: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { enabled: false }
+                    },
+                    animation: {
+                        animateScale: true,
+                        animateRotate: true
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>

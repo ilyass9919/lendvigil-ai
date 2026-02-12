@@ -1,0 +1,44 @@
+
+.env
+# Python Junk
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Build & IDE
+.git
+.gitignore
+.vscode/
+.idea/
+Dockerfile
+.dockerignore
+
+# Virtual Envs
+venv/
+env/
+.venv/
+bin/
+lib/
+develop-eggs/
+dist/
+eggs/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+
+# Notebooks & Data
+.ipynb_checkpoints/
+train_rf.ipynb
+loan_data.csv
+data/
+
+# Logs
+*.log
+predictions.log
